@@ -1,14 +1,14 @@
-# --------------------------------------------
-# CITATION file created with {cffr} R package
+# ------------------------------------------------
+# CITATION.cff file created with {cffr} R package
 # See also: https://docs.ropensci.org/cffr/
-# --------------------------------------------
+# ------------------------------------------------
  
 cff-version: 1.2.0
 message: 'To cite package "getRad" in publications use:'
 type: software
 license: MIT
 title: 'getRad: Download Radar Data for Biological Research'
-version: 0.3.0.9000
+version: 0.4.0
 doi: 10.32614/CRAN.package.getRad
 identifiers:
 - type: doi

@@ -3,6 +3,8 @@ dt_int <- lubridate::interval(time_utc, time_utc + lubridate::minutes(9))
 
 test_that("NEXRAD polar volume can be downloaded", {
   skip_if_offline(host = "unidata-nexrad-level2.s3.amazonaws.com")
+  skip_if_not_installed("vol2birdR", "1.3.0")
+
   suppressMessages(
     expect_s3_class(
       getRad::get_pvol("KABR", time_utc),
@@ -24,13 +26,15 @@ test_that("pvol us internal functions", {
 
 test_that("NEXRAD polar volume correct time is downloaded", {
   skip_if_offline(host = "unidata-nexrad-level2.s3.amazonaws.com")
+  skip_if_not_installed("vol2birdR", "1.3.0")
+
   t <- as.POSIXct("2025-1-10 18:00:00", tz = "UTC")
   suppressMessages(expect_identical(
     getRad::get_pvol("KABX", t)$datetime,
     as.POSIXct("2025-01-10 17:58:13", tz = "UTC")
   ))
   # also test different tz
-  t <- as.POSIXct("2023-1-10 12:00:00", tz = "US/Alaska")
+  t <- as.POSIXct("2023-1-10 12:00:00", tz = "America/Juneau")
   suppressMessages(expect_identical(
     getRad::get_pvol("KAMA", t)$datetime,
     as.POSIXct("2023-01-10 20:55:53", tz = "UTC")

@@ -1,6 +1,11 @@
 # getRad (development version)
 
 * Include references to vpts data sources (#200).
+* Adapt to removal of the `stratus` and `cirusnimbus` columns from the OPERA radar database (#221).
+
+# getRad 0.4.0
+
+* Implement reading data from the opera open radar data (#170).
 * Use options for urls so they can be changes without a package update (#120).
 * Add `getRad.progress` option to silence progress.
 

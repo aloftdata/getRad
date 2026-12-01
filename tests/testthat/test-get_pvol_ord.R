@@ -1,10 +1,34 @@
-time <- Sys.time() - lubridate::hours(1)
+time <- Sys.time() - lubridate::hours(2)
 time_floor_utc <- time |>
   lubridate::with_tz("UTC") |>
   lubridate::floor_date("5 mins")
+test_backup_url_needed <- function(.local_envir = parent.frame()) {
+  if (
+    nrow(aws.s3::get_bucket_df(
+      "openradar-24h",
+      prefix = glue::glue(
+        '{format(time,"%Y/%m/%d", tz="UTC")}'
+      ),
+      base_url = "s3.waw3-1.cloudferro.com",
+      region = "",
+      max = Inf
+    )) <
+      10
+  ) {
+    skip_if_offline("object-store.os-api.cci1.ecmwf.int")
 
+    withr::local_options(
+      c(
+        "getRad.opera_ord_base_url" = "object-store.os-api.cci1.ecmwf.int",
+        "getRad.opera_ord_bucket" = "openradar-24h-backup"
+      ),
+      .local_envir = .local_envir
+    )
+  }
+}
 test_that("Pvol can be downloaded from ord", {
   skip_if_offline("s3.waw3-1.cloudferro.com")
+  test_backup_url_needed()
   pvol <- expect_s3_class(get_pvol("fiuta", time, use_opera_ord = T), "pvol")
   expect_true(bioRad::is.pvol(pvol))
   pvol <- expect_s3_class(get_pvol("seang", time, use_opera_ord = T), "pvol")
@@ -47,6 +71,8 @@ test_that("Pvol can be downloaded from ord", {
 })
 test_that("ie still has scans and pvols", {
   skip_if_offline("s3.waw3-1.cloudferro.com")
+  test_backup_url_needed()
+
   with_mocked_bindings(
     code = {
       expect_error(
@@ -60,6 +86,8 @@ test_that("ie still has scans and pvols", {
 
 test_that("expected warnings from ord", {
   skip_if_offline("s3.waw3-1.cloudferro.com")
+  test_backup_url_needed()
+
   expect_error(
     get_pvol("iedub", lubridate::floor_date(time, "15 min"), use_opera_ord = T),
     class = "getRad_warn_ord_irish_merging"
@@ -79,6 +107,8 @@ test_that("expected warnings from ord", {
 })
 test_that("expected warnings from ord", {
   skip_if_offline("s3.waw3-1.cloudferro.com")
+  test_backup_url_needed()
+
   expect_warning(
     get_pvol("mtgud", time, use_opera_ord = T),
     class = "getRad_warn_ord_conflicting_attributes"
@@ -90,6 +120,7 @@ test_that("expected warnings from ord", {
     ),
     class = "getRad_warn_ord_polish_scans"
   )
+  skip("The conflicting range scales seem resolved")
   suppressWarnings(
     expect_warning(
       suppressWarnings(

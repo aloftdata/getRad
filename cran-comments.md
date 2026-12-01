@@ -1,5 +1,5 @@
 Dear CRAN maintainers,
 
-This release fixes the test issue for the package `vol2birdR` being absent.
+This release fixes the test issue for the package.
 
 Thank you

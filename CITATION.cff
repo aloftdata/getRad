@@ -8,7 +8,7 @@ message: 'To cite package "getRad" in publications use:'
 type: software
 license: MIT
 title: 'getRad: Download Radar Data for Biological Research'
-version: 0.4.0
+version: 0.4.1
 doi: 10.32614/CRAN.package.getRad
 abstract: Load polar volume and vertical profile data for aeroecological research
   directly into R. With 'getRad' you can access data from several sources in Europe

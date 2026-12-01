@@ -1,5 +1,6 @@
 # getRad (development version)
 
+* Include references to vpts data sources (#200).
 * Adapt to removal of the `stratus` and `cirusnimbus` columns from the OPERA radar database (#221).
 
 # getRad 0.4.0

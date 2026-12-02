@@ -2,6 +2,9 @@
 
 ## getRad (development version)
 
+- Preventing testing issues on cran in vpts coverage tests
+  ([\#229](https://github.com/aloftdata/getRad/issues/229)).
+
 ## getRad 0.4.1
 
 CRAN release: 2026-12-01

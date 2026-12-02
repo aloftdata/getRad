@@ -1,5 +1,7 @@
 # Changelog
 
+## getRad (development version)
+
 ## getRad 0.4.1
 
 CRAN release: 2026-12-01

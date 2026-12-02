@@ -1,5 +1,7 @@
 # getRad (development version)
 
+* Preventing testing issues on cran in vpts coverage tests (#229).
+
 # getRad 0.4.1
 
 * Adapt to removal of the `stratus` and `cirusnimbus` columns from the OPERA radar database (#221).

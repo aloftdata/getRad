@@ -58,6 +58,7 @@ test_that("get_vpts_coverage() returns 'baltrad' as a default source", {
 
 
 test_that("The argument source='all' returns all data", {
+  skip_if_offline("opendata.meteo.be")
   all_coverage <- get_vpts_coverage(source = "all")
   expect_equal(
     all_coverage |>

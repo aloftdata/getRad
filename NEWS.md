@@ -1,4 +1,4 @@
-# getRad (development version)
+# getRad 0.4.1
 
 * Adapt to removal of the `stratus` and `cirusnimbus` columns from the OPERA radar database (#221).
 * Make opera url configurable and prevent test errors (#225).
